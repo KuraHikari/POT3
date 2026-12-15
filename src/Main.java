@@ -11,13 +11,12 @@ public class Main {
 
     public static void main(String[] args) {
         //creamos los objetos
-        Usuario usuario1 = null, usuario2 = null;
-        Propietario propietario1 = null, propietario2 = null;
+        Usuario usuario1 = null, usuario2 = null, usuarioPrueba = null;
+        Propietario propietario1 = null, propietario2 = null, propietarioPrueba = null;
         Administrador administrador = null;
 
         //declaramos variables
         int opcionPrincipal;
-        boolean datosCargados = false;
 
         //mostramos la cabecera
         IO.println("""
@@ -43,19 +42,71 @@ public class Main {
                 }
             }
             switch (opcionPrincipal) {
-                case 1: {// 1. Iniciar sesión
-                    //pedimos las credenciales
-                    String identificador = IO.readln("Correo o nombre de administrador: ");
-                    String clave = IO.readln("Clave: ");
-                    if (identificador == null || clave == null || identificador.isEmpty() || clave.isEmpty()) {
-                        IO.println("Credenciales incorrectas.");
+                case 1: // 1. Iniciar sesión
+                case 4: {// 4. Cargar datos de prueba
+                    String identificador = null, clave = null;
+                    int perfilPrueba = 0;
+                    if (opcionPrincipal == 4) {
+                        //cargamos los datos de prueba en los huecos libres
+                        if (usuarioPrueba == null && (usuario1 == null || usuario2 == null)) {
+                            usuarioPrueba = new Usuario("usuario@ejemplo.test", "Usuario", "prueba", "Prueba", "600000001");
+                            if (usuario1 == null) usuario1 = usuarioPrueba;
+                            else usuario2 = usuarioPrueba;
+                        }
+                        if (propietarioPrueba == null && (propietario1 == null || propietario2 == null)) {
+                            propietarioPrueba = new Propietario("Propietario", "Prueba",
+                                    "propietario@ejemplo.test", "prueba", "600000002");
+                            propietarioPrueba.crearVivienda("Casa de prueba", "Jaén", "Calle de prueba, 1", 4, 60);
+                            if (propietario1 == null) propietario1 = propietarioPrueba;
+                            else propietario2 = propietarioPrueba;
+                        }
+                        if (administrador == null) administrador = new Administrador("admin", "Prueba", "prueba");
+
+                        //elegimos el perfil sin pedir la clave
+                        String entradaPrueba;
+                        do {
+                            IO.println(Menus.menuPrueba());
+                            entradaPrueba = IO.readln("Introduce una opción: ");
+                            perfilPrueba = 0;
+                            if (entradaPrueba != null) {
+                                entradaPrueba = entradaPrueba.trim();
+                                perfilPrueba = -1;
+                                if (entradaPrueba.length() == 1 && entradaPrueba.charAt(0) >= '0'
+                                        && entradaPrueba.charAt(0) <= '3') {
+                                    perfilPrueba = entradaPrueba.charAt(0) - '0';
+                                }
+                                if (perfilPrueba == -1) IO.println("Opción no válida.");
+                            }
+                        } while (perfilPrueba == -1);
+                        if (entradaPrueba == null) opcionPrincipal = 5;
                     } else {
+                        //pedimos las credenciales
+                        identificador = IO.readln("Correo o nombre de administrador: ");
+                        clave = IO.readln("Clave: ");
+                    }
+
+                    if (opcionPrincipal == 1
+                            && (identificador == null || clave == null || identificador.isEmpty() || clave.isEmpty())) {
+                        IO.println("Credenciales incorrectas.");
+                    } else if (opcionPrincipal == 1 || perfilPrueba > 0) {
                         Usuario usuarioActivo = null;
                         Propietario propietarioActivo = null;
                         Administrador adminActivo = null;
 
                         //buscamos el perfil
-                        if (usuario1 != null && usuario1.validarCredenciales(identificador, clave)) {
+                        if (opcionPrincipal == 4) {
+                            switch (perfilPrueba) {
+                                case 1: // Usuario de prueba
+                                    usuarioActivo = usuarioPrueba;
+                                    break;
+                                case 2: // Propietario de prueba
+                                    propietarioActivo = propietarioPrueba;
+                                    break;
+                                case 3: // Administrador de prueba
+                                    adminActivo = administrador;
+                                    break;
+                            }
+                        } else if (usuario1 != null && usuario1.validarCredenciales(identificador, clave)) {
                             usuarioActivo = usuario1;
                         } else if (usuario2 != null && usuario2.validarCredenciales(identificador, clave)) {
                             usuarioActivo = usuario2;
@@ -87,8 +138,7 @@ public class Main {
                                     }
                                 }
                                 switch (opcionUsuario) {
-                                    case 1: {
-                                        // 1. Buscar alojamientos
+                                    case 1: {// 1. Buscar alojamientos
                                         //pedimos los datos de la estancia
                                         String localidad = IO.readln("Localidad: ");
                                         String fechaEntradaTexto = IO.readln("Fecha de entrada (dd/mm/aaaa): ");
@@ -169,13 +219,11 @@ public class Main {
                                         }
                                         break;
                                     }
-                                    case 2: {
-                                        // 2. Ver mis reservas
+                                    case 2: {// 2. Ver mis reservas
                                         IO.println(usuarioActivo.verReservas());
                                         break;
                                     }
-                                    case 3: {
-                                        // 3. Modificar mis reservas
+                                    case 3: {// 3. Modificar mis reservas
                                         IO.println(usuarioActivo.verReservas());
                                         //pedimos el ID que quiere cancelar
                                         String idReservaTexto = IO.readln("ID de la reserva que quieres cancelar (0 para volver): ");
@@ -195,13 +243,11 @@ public class Main {
                                         }
                                         break;
                                     }
-                                    case 4: {
-                                        // 4. Ver mi perfil
+                                    case 4: {// 4. Ver mi perfil
                                         IO.println(usuarioActivo);
                                         break;
                                     }
-                                    case 5: {
-                                        // 5. Modificar mi perfil
+                                    case 5: {// 5. Modificar mi perfil
                                         //elegimos el dato
                                         String dato = IO.readln("1. Nombre | 2. Apellidos | 3. Correo | 4. Clave | 5. Móvil: ");
                                         if (dato == null || dato.length() != 1 || dato.charAt(0) < '1' || dato.charAt(0) > '5') {
@@ -235,8 +281,7 @@ public class Main {
                                         }
                                         break;
                                     }
-                                    case 6: {
-                                        // 6. Cerrar sesión
+                                    case 6: {// 6. Cerrar sesión
                                         if (entrada != null) IO.println("Sesión cerrada.");
                                         break;
                                     }
@@ -270,13 +315,11 @@ public class Main {
                                     }
                                 }
                                 switch (opcionPropietario) {
-                                    case 1: {
-                                        // 1. Ver mi vivienda
+                                    case 1: {// 1. Ver mi vivienda
                                         IO.println(propietarioActivo.verVivienda());
                                         break;
                                     }
-                                    case 2: {
-                                        // 2. Editar mi vivienda
+                                    case 2: {// 2. Editar mi vivienda
                                         //creamos la vivienda si todavía no existe
                                         if (propietarioActivo.getVivienda() == null) {
                                             String nombre = IO.readln("Nombre de la vivienda: ");
@@ -377,13 +420,11 @@ public class Main {
                                         }
                                         break;
                                     }
-                                    case 3: {
-                                        // 3. Ver reservas de mi vivienda
+                                    case 3: {// 3. Ver reservas de mi vivienda
                                         IO.println(propietarioActivo.verReservas());
                                         break;
                                     }
-                                    case 4: {
-                                        // 4. Bloquear fechas
+                                    case 4: {// 4. Bloquear fechas
                                         //pedimos las fechas del bloqueo
                                         String fechaInicioTexto = IO.readln("Fecha de inicio (dd/mm/aaaa): ");
                                         LocalDate fechaInicio = null;
@@ -435,13 +476,11 @@ public class Main {
                                         }
                                         break;
                                     }
-                                    case 5: {
-                                        // 5. Ver mi perfil
+                                    case 5: {// 5. Ver mi perfil
                                         IO.println(propietarioActivo);
                                         break;
                                     }
-                                    case 6: {
-                                        // 6. Modificar mi perfil
+                                    case 6: {// 6. Modificar mi perfil
                                         //elegimos el dato
                                         String dato = IO.readln("1. Nombre | 2. Apellidos | 3. Correo | 4. Clave | 5. Móvil: ");
                                         if (dato == null || dato.length() != 1 || dato.charAt(0) < '1' || dato.charAt(0) > '5') {
@@ -475,8 +514,7 @@ public class Main {
                                         }
                                         break;
                                     }
-                                    case 7: {
-                                        // 7. Cerrar sesión
+                                    case 7: {// 7. Cerrar sesión
                                         if (entrada != null) IO.println("Sesión cerrada.");
                                         break;
                                     }
@@ -512,28 +550,23 @@ public class Main {
                                     }
                                 }
                                 switch (opcionAdmin) {
-                                    case 1: {
-                                        // 1. Ver todas las viviendas
+                                    case 1: {// 1. Ver todas las viviendas
                                         IO.println(adminActivo.verTodasLasViviendas(vivienda1, vivienda2));
                                         break;
                                     }
-                                    case 2: {
-                                        // 2. Ver todos los usuarios
+                                    case 2: {// 2. Ver todos los usuarios
                                         IO.println(adminActivo.verTodosLosUsuarios(usuario1, usuario2));
                                         break;
                                     }
-                                    case 3: {
-                                        // 3. Ver todas las reservas
+                                    case 3: {// 3. Ver todas las reservas
                                         IO.println(adminActivo.verTodasLasReservas(vivienda1, vivienda2));
                                         break;
                                     }
-                                    case 4: {
-                                        // 4. Ver mi perfil
+                                    case 4: {// 4. Ver mi perfil
                                         IO.println(adminActivo);
                                         break;
                                     }
-                                    case 5: {
-                                        // 5. Modificar mi perfil
+                                    case 5: {// 5. Modificar mi perfil
                                         //elegimos el dato
                                         String dato = IO.readln("1. Nombre | 2. Apellidos | 3. Clave: ");
                                         if (dato == null || dato.length() != 1 || dato.charAt(0) < '1' || dato.charAt(0) > '3') {
@@ -561,8 +594,7 @@ public class Main {
                                         }
                                         break;
                                     }
-                                    case 6: {
-                                        // 6. Cerrar sesión
+                                    case 6: {// 6. Cerrar sesión
                                         if (entrada != null) IO.println("Sesión cerrada.");
                                         break;
                                     }
@@ -579,14 +611,15 @@ public class Main {
                                     }
                                 }
                             } while (opcionAdmin != 6);
+                        } else if (opcionPrincipal == 4) {
+                            IO.println("No queda hueco para cargar ese perfil de prueba.");
                         } else {
                             IO.println("Credenciales incorrectas.");
                         }
                     }
                     break;
                 }
-                case 2: {
-                    // 2. Registrar un usuario
+                case 2: {// 2. Registrar un usuario
                     //comprobamos si queda hueco
                     if (usuario1 != null && usuario2 != null) {
                         IO.println("Ya hay dos usuarios registrados.");
@@ -613,8 +646,7 @@ public class Main {
                     }
                     break;
                 }
-                case 3: {
-                    // 3. Registrar un propietario
+                case 3: {// 3. Registrar un propietario
                     //comprobamos si queda hueco
                     if (propietario1 != null && propietario2 != null) {
                         IO.println("Ya hay dos propietarios registrados.");
@@ -641,36 +673,7 @@ public class Main {
                     }
                     break;
                 }
-                case 4: {
-                    // 4. Cargar datos de prueba
-                    //cargamos el ejemplo una sola vez
-                    if (datosCargados) {
-                        IO.println("Los datos de prueba ya están cargados.");
-                    } else {
-                        datosCargados = true;
-
-                        //respetamos los huecos ocupados
-                        if (usuario1 == null || usuario2 == null) {
-                            Usuario usuarioPrueba = new Usuario("usuario@ejemplo.test", "Usuario", "prueba", "Prueba", "600000001");
-                            if (usuario1 == null) usuario1 = usuarioPrueba;
-                            else usuario2 = usuarioPrueba;
-                            IO.println("Usuario: usuario@ejemplo.test / prueba");
-                        }
-                        if (propietario1 == null || propietario2 == null) {
-                            Propietario propietarioPrueba = new Propietario("Propietario", "Prueba",
-                                    "propietario@ejemplo.test", "prueba", "600000002");
-                            propietarioPrueba.crearVivienda("Casa de prueba", "Jaén", "Calle de prueba, 1", 4, 60);
-                            if (propietario1 == null) propietario1 = propietarioPrueba;
-                            else propietario2 = propietarioPrueba;
-                            IO.println("Propietario: propietario@ejemplo.test / prueba");
-                        }
-                        administrador = new Administrador("admin", "Prueba", "prueba");
-                        IO.println("Administrador de prueba: admin / prueba");
-                    }
-                    break;
-                }
-                case 5: {
-                    // 5. Salir
+                case 5: {// 5. Salir
                     if (entradaPrincipal != null) IO.println("Hasta pronto.");
                     break;
                 }

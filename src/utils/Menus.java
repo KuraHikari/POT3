@@ -18,6 +18,20 @@ public class Menus {
             """;
     }
 
+    //menú de perfiles de prueba
+    public static String menuPrueba() {
+        return """
+            ╔══════════════════════════════════════════════════════════════╗
+            ║                       DATOS DE PRUEBA                        ║
+            ╠══════════════════════════════════════════════════════════════╣
+            ║  1. Entrar como usuario                                      ║
+            ║  2. Entrar como propietario                                  ║
+            ║  3. Entrar como administrador                                ║
+            ║  0. Volver                                                   ║
+            ╚══════════════════════════════════════════════════════════════╝
+            """;
+    }
+
     // Menú de usuario. Devuelve el texto; Main se encarga de mostrarlo.
     public static String menuUsuario() {
         return """

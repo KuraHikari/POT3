@@ -6,28 +6,26 @@ Aplicación de consola de la práctica UD03 de Programación. Permite buscar y r
 
 1. Instala el [JDK 25 de Eclipse Temurin](https://adoptium.net/es/temurin/releases?version=25). En un Mac con chip Apple, elige AArch64; en Windows, elige la versión que corresponda a tu ordenador.
 2. En GitHub, pulsa **Code → Download ZIP** y extrae la carpeta completa.
-3. Abre esa carpeta en Terminal (macOS) o PowerShell (Windows). Comprueba que `java -version` muestra Java 25 y ejecuta el JAR:
+3. Abre la carpeta que acabas de extraer en **Terminal** (Mac) o **PowerShell** (Windows). Comprueba que tienes Java 25:
 
-```text
-java -version
-java -jar dist/POT3.jar
-```
+   ```text
+   java -version
+   ```
 
-Si lo abres en IntelliJ IDEA, selecciona **JDK 25** y ejecuta `src/Main.java`.
+4. Ejecuta el JAR desde esa misma carpeta:
+
+   ```text
+   java -jar dist/POT3.jar
+   ```
+
+**Si usas IntelliJ IDEA:** abre la carpeta del proyecto, selecciona **JDK 25** y ejecuta `src/Main.java`.
 
 Para navegar, escribe el número de la opción y pulsa **Intro**. Cuando aparezca «Pulsa para continuar», pulsa **Intro** otra vez sin escribir nada.
 
-## Cuentas de prueba
+## Modo de prueba
 
 1. En el menú principal, elige **4. Cargar datos de prueba**.
-2. Pulsa **Intro** para volver al menú y elige **1. Iniciar sesión**.
-3. Introduce uno de estos identificadores y su clave. El programa reconoce el perfil según la cuenta.
-
-| Perfil | Usuario o correo | Clave de prueba |
-| --- | --- | --- |
-| Usuario | `usuario@ejemplo.test` | `prueba` |
-| Propietario | `propietario@ejemplo.test` | `prueba` |
-| Administrador | `admin` | `prueba` |
+2. Elige **1. Usuario**, **2. Propietario** o **3. Administrador**. No hace falta registrarte ni escribir un correo o una clave. Con **0** vuelves al menú principal.
 
 ## Manual de usuario
 
@@ -36,7 +34,7 @@ Para navegar, escribe el número de la opción y pulsa **Intro**. Cuando aparezc
 1. **Iniciar sesión:** introduce el correo o el nombre de administrador y la clave.
 2. **Registrar un usuario:** crea una cuenta de huésped con sus datos.
 3. **Registrar un propietario:** crea una cuenta para gestionar una vivienda.
-4. **Cargar datos de prueba:** añade las cuentas de ejemplo y una vivienda en Jaén.
+4. **Cargar datos de prueba:** carga el ejemplo y te deja elegir con qué perfil de prueba entrar.
 5. **Salir:** cierra el programa.
 
 ![Cabecera y menú principal](docs/capturas/principal.png)
@@ -54,7 +52,7 @@ Para navegar, escribe el número de la opción y pulsa **Intro**. Cuando aparezc
 
 **Ejemplo de reserva**
 
-1. Entra con la cuenta de usuario de prueba y selecciona **1. Búsqueda de alojamientos**.
+1. Elige **4. Cargar datos de prueba → 1. Entrar como usuario** y selecciona **1. Búsqueda de alojamientos**.
 2. Introduce **Jaén**, fecha de entrada **10/07/2027**, **2** noches y **2** huéspedes.
 3. Introduce el **ID que muestra la consola**. Cuando aparezca «Reserva creada», pulsa Intro.
 4. Abre **2. Ver mis reservas**. Verás el alojamiento, la salida el **12/07/2027** y el total de **120 €** (2 noches × 60 €).
