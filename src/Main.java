@@ -45,7 +45,7 @@ public class Main {
             switch (opcionPrincipal) {
                 case 1: // 1. Iniciar sesión
                 case 4:// 4. Cargar datos de prueba
-                    String identificador = null, claveAcceso = null;
+                    String identificador = "", claveAcceso = "";
                     int perfilPrueba = 0;
                     if (opcionPrincipal == 4) {
                         //cargamos los datos de prueba en los huecos libres
