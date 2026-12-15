@@ -1,0 +1,172 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 2 /Kids [6 0 R 8 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Length 5306 >>
+stream
+0.55 w
+BT /F2 13 Tf 1 0 0 1 152.5 493 Tm (Administrador) Tj ET
+18.0 485 m 378.0 485 l S
+BT /F1 9 Tf 1 0 0 1 25.0 468 Tm (- nombre: String) Tj ET
+BT /F1 9 Tf 1 0 0 1 25.0 457 Tm (- apellidos: String) Tj ET
+BT /F1 9 Tf 1 0 0 1 25.0 446 Tm (- clave: String) Tj ET
+18.0 440 m 378.0 440 l S
+BT /F1 9 Tf 1 0 0 1 25.0 423 Tm (+ Administrador\(nombre: String, apellidos: String, clave:) Tj ET
+BT /F1 9 Tf 1 0 0 1 25.0 412 Tm (    String\)) Tj ET
+BT /F1 9 Tf 1 0 0 1 25.0 401 Tm (+ Getters) Tj ET
+BT /F1 9 Tf 1 0 0 1 25.0 390 Tm (+ Setters) Tj ET
+BT /F1 9 Tf 1 0 0 1 25.0 379 Tm (+ toString\(\): String) Tj ET
+BT /F1 9 Tf 1 0 0 1 25.0 368 Tm (+ validarCredenciales\(nombre: String, clave: String\): boolean) Tj ET
+BT /F1 9 Tf 1 0 0 1 25.0 357 Tm (+ verTodasLasViviendas\(vivienda1: Vivienda, vivienda2:) Tj ET
+BT /F1 9 Tf 1 0 0 1 25.0 346 Tm (    Vivienda\): String) Tj ET
+BT /F1 9 Tf 1 0 0 1 25.0 335 Tm (+ verTodosLosUsuarios\(usuario1: Usuario, usuario2: Usuario\):) Tj ET
+BT /F1 9 Tf 1 0 0 1 25.0 324 Tm (    String) Tj ET
+BT /F1 9 Tf 1 0 0 1 25.0 313 Tm (+ verTodasLasReservas\(vivienda1: Vivienda, vivienda2:) Tj ET
+BT /F1 9 Tf 1 0 0 1 25.0 302 Tm (    Vivienda\): String) Tj ET
+18.0 296 360 216 re S
+BT /F2 13 Tf 1 0 0 1 545.5 493 Tm (Usuario) Tj ET
+390.0 485 m 750.0 485 l S
+BT /F1 9 Tf 1 0 0 1 397.0 468 Tm (- email: String) Tj ET
+BT /F1 9 Tf 1 0 0 1 397.0 457 Tm (- nombre: String) Tj ET
+BT /F1 9 Tf 1 0 0 1 397.0 446 Tm (- clave: String) Tj ET
+BT /F1 9 Tf 1 0 0 1 397.0 435 Tm (- apellidos: String) Tj ET
+BT /F1 9 Tf 1 0 0 1 397.0 424 Tm (- movil: String) Tj ET
+BT /F1 9 Tf 1 0 0 1 397.0 413 Tm (- reserva1: Reserva) Tj ET
+BT /F1 9 Tf 1 0 0 1 397.0 402 Tm (- reserva2: Reserva) Tj ET
+390.0 396 m 750.0 396 l S
+BT /F1 9 Tf 1 0 0 1 397.0 379 Tm (+ Usuario\(email: String, nombre: String, clave: String,) Tj ET
+BT /F1 9 Tf 1 0 0 1 397.0 368 Tm (    apellidos: String, movil: String\)) Tj ET
+BT /F1 9 Tf 1 0 0 1 397.0 357 Tm (+ Getters) Tj ET
+BT /F1 9 Tf 1 0 0 1 397.0 346 Tm (+ Setters) Tj ET
+BT /F1 9 Tf 1 0 0 1 397.0 335 Tm (+ toString\(\): String) Tj ET
+BT /F1 9 Tf 1 0 0 1 397.0 324 Tm (+ cambiarMovil\(movil: String\): boolean) Tj ET
+BT /F1 9 Tf 1 0 0 1 397.0 313 Tm (+ cambiaClave\(clave: String\): boolean) Tj ET
+BT /F1 9 Tf 1 0 0 1 397.0 302 Tm (+ cambiaNombre\(nombre: String\): boolean) Tj ET
+BT /F1 9 Tf 1 0 0 1 397.0 291 Tm (+ cambiaEmail\(email: String\): boolean) Tj ET
+BT /F1 9 Tf 1 0 0 1 397.0 280 Tm (+ verReservas\(\): String) Tj ET
+BT /F1 9 Tf 1 0 0 1 397.0 269 Tm (+ crearReserva\(vivienda: Vivienda, fechaInicio: LocalDate,) Tj ET
+BT /F1 9 Tf 1 0 0 1 397.0 258 Tm (    noches: int, huespedes: int\): boolean) Tj ET
+BT /F1 9 Tf 1 0 0 1 397.0 247 Tm (+ cancelarReserva\(id: int\): boolean) Tj ET
+BT /F1 9 Tf 1 0 0 1 397.0 236 Tm (+ validarCredenciales\(email: String, clave: String\): boolean) Tj ET
+390.0 230 360 282 re S
+BT /F2 13 Tf 1 0 0 1 903.5 493 Tm (Propietario) Tj ET
+762.0 485 m 1122.0 485 l S
+BT /F1 9 Tf 1 0 0 1 769.0 468 Tm (- nombre: String) Tj ET
+BT /F1 9 Tf 1 0 0 1 769.0 457 Tm (- apellidos: String) Tj ET
+BT /F1 9 Tf 1 0 0 1 769.0 446 Tm (- email: String) Tj ET
+BT /F1 9 Tf 1 0 0 1 769.0 435 Tm (- clave: String) Tj ET
+BT /F1 9 Tf 1 0 0 1 769.0 424 Tm (- movil: String) Tj ET
+BT /F1 9 Tf 1 0 0 1 769.0 413 Tm (- vivienda: Vivienda) Tj ET
+762.0 407 m 1122.0 407 l S
+BT /F1 9 Tf 1 0 0 1 769.0 390 Tm (+ Propietario\(nombre: String, apellidos: String, email:) Tj ET
+BT /F1 9 Tf 1 0 0 1 769.0 379 Tm (    String, clave: String, movil: String\)) Tj ET
+BT /F1 9 Tf 1 0 0 1 769.0 368 Tm (+ Getters) Tj ET
+BT /F1 9 Tf 1 0 0 1 769.0 357 Tm (+ Setters) Tj ET
+BT /F1 9 Tf 1 0 0 1 769.0 346 Tm (+ toString\(\): String) Tj ET
+BT /F1 9 Tf 1 0 0 1 769.0 335 Tm (+ crearVivienda\(nombre: String, localidad: String, direccion:) Tj ET
+BT /F1 9 Tf 1 0 0 1 769.0 324 Tm (    String, maxHuespedes: int, precioNoche: double\): boolean) Tj ET
+BT /F1 9 Tf 1 0 0 1 769.0 313 Tm (+ cambiarNombreVivienda\(nombre: String\): boolean) Tj ET
+BT /F1 9 Tf 1 0 0 1 769.0 302 Tm (+ cambiarLocalidadVivienda\(localidad: String\): boolean) Tj ET
+BT /F1 9 Tf 1 0 0 1 769.0 291 Tm (+ cambiarDireccionVivienda\(direccion: String\): boolean) Tj ET
+BT /F1 9 Tf 1 0 0 1 769.0 280 Tm (+ cambiarMaxHuespedesVivienda\(maxHuespedes: int\): boolean) Tj ET
+BT /F1 9 Tf 1 0 0 1 769.0 269 Tm (+ cambiarPrecioNocheVivienda\(precioNoche: double\): boolean) Tj ET
+BT /F1 9 Tf 1 0 0 1 769.0 258 Tm (+ buscarVivienda\(id: int\): Vivienda) Tj ET
+BT /F1 9 Tf 1 0 0 1 769.0 247 Tm (+ verVivienda\(\): String) Tj ET
+BT /F1 9 Tf 1 0 0 1 769.0 236 Tm (+ verReservas\(\): String) Tj ET
+BT /F1 9 Tf 1 0 0 1 769.0 225 Tm (+ establecerPeriodoNoDisponible\(fechaInicio: LocalDate,) Tj ET
+BT /F1 9 Tf 1 0 0 1 769.0 214 Tm (    fechaFin: LocalDate\): boolean) Tj ET
+BT /F1 9 Tf 1 0 0 1 769.0 203 Tm (+ disponibilidad\(localidad: String, fechaEntrada: LocalDate,) Tj ET
+BT /F1 9 Tf 1 0 0 1 769.0 192 Tm (    noches: int, huespedes: int\): Vivienda) Tj ET
+BT /F1 9 Tf 1 0 0 1 769.0 181 Tm (+ noDisponibilidad\(localidad: String, fechaEntrada: LocalDate,) Tj ET
+BT /F1 9 Tf 1 0 0 1 769.0 170 Tm (    noches: int, huespedes: int\): Vivienda) Tj ET
+BT /F1 9 Tf 1 0 0 1 769.0 159 Tm (+ comprobarDisponibilidad\(fechaEntrada: LocalDate,) Tj ET
+BT /F1 9 Tf 1 0 0 1 769.0 148 Tm (    fechaSalida: LocalDate\): boolean) Tj ET
+762.0 142 360 370 re S
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 1140 540] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 2794 >>
+stream
+0.55 w
+BT /F2 13 Tf 1 0 0 1 356.0 493 Tm (Vivienda) Tj ET
+204.0 485 m 564.0 485 l S
+BT /F1 9 Tf 1 0 0 1 211.0 468 Tm (- id: int) Tj ET
+BT /F1 9 Tf 1 0 0 1 211.0 457 Tm (- nombre: String) Tj ET
+BT /F1 9 Tf 1 0 0 1 211.0 446 Tm (- localidad: String) Tj ET
+BT /F1 9 Tf 1 0 0 1 211.0 435 Tm (- direccion: String) Tj ET
+BT /F1 9 Tf 1 0 0 1 211.0 424 Tm (- maxHuespedes: int) Tj ET
+BT /F1 9 Tf 1 0 0 1 211.0 413 Tm (- precioNoche: double) Tj ET
+BT /F1 9 Tf 1 0 0 1 211.0 402 Tm (- reserva1: Reserva) Tj ET
+BT /F1 9 Tf 1 0 0 1 211.0 391 Tm (- reserva2: Reserva) Tj ET
+BT /F1 9 Tf 1 0 0 1 211.0 380 Tm (- contadorID: int) Tj ET
+222.0 379 m 302.8 379 l S
+204.0 374 m 564.0 374 l S
+BT /F1 9 Tf 1 0 0 1 211.0 357 Tm (+ Vivienda\(nombre: String, localidad: String, direccion:) Tj ET
+BT /F1 9 Tf 1 0 0 1 211.0 346 Tm (    String, maxHuespedes: int, precioNoche: double\)) Tj ET
+BT /F1 9 Tf 1 0 0 1 211.0 335 Tm (+ Getters) Tj ET
+BT /F1 9 Tf 1 0 0 1 211.0 324 Tm (+ Setters) Tj ET
+BT /F1 9 Tf 1 0 0 1 211.0 313 Tm (+ toString\(\): String) Tj ET
+BT /F1 9 Tf 1 0 0 1 211.0 302 Tm (+ verReservas\(\): String) Tj ET
+BT /F1 9 Tf 1 0 0 1 211.0 291 Tm (+ comprobarDisponibilidad\(fechaEntrada: LocalDate,) Tj ET
+BT /F1 9 Tf 1 0 0 1 211.0 280 Tm (    fechaSalida: LocalDate\): boolean) Tj ET
+BT /F1 9 Tf 1 0 0 1 211.0 269 Tm (+ aniadirReserva\(reserva: Reserva\): boolean) Tj ET
+BT /F1 9 Tf 1 0 0 1 211.0 258 Tm (+ quitarReserva\(id: int\): boolean) Tj ET
+204.0 252 360 260 re S
+BT /F2 13 Tf 1 0 0 1 731.5 493 Tm (Reserva) Tj ET
+576.0 485 m 936.0 485 l S
+BT /F1 9 Tf 1 0 0 1 583.0 468 Tm (- id: int) Tj ET
+BT /F1 9 Tf 1 0 0 1 583.0 457 Tm (- usuario: Usuario) Tj ET
+BT /F1 9 Tf 1 0 0 1 583.0 446 Tm (- vivienda: Vivienda) Tj ET
+BT /F1 9 Tf 1 0 0 1 583.0 435 Tm (- fechaInicio: LocalDate) Tj ET
+BT /F1 9 Tf 1 0 0 1 583.0 424 Tm (- fechaFin: LocalDate) Tj ET
+BT /F1 9 Tf 1 0 0 1 583.0 413 Tm (- noches: int) Tj ET
+BT /F1 9 Tf 1 0 0 1 583.0 402 Tm (- huespedes: int) Tj ET
+BT /F1 9 Tf 1 0 0 1 583.0 391 Tm (- esPropietario: boolean) Tj ET
+BT /F1 9 Tf 1 0 0 1 583.0 380 Tm (- precioNoche: double) Tj ET
+BT /F1 9 Tf 1 0 0 1 583.0 369 Tm (- precioTotal: double) Tj ET
+BT /F1 9 Tf 1 0 0 1 583.0 358 Tm (- contadorID: int) Tj ET
+594.0 357 m 674.8 357 l S
+576.0 352 m 936.0 352 l S
+BT /F1 9 Tf 1 0 0 1 583.0 335 Tm (+ Reserva\(fechaInicio: LocalDate, fechaFin: LocalDate, noches:) Tj ET
+BT /F1 9 Tf 1 0 0 1 583.0 324 Tm (    int, huespedes: int, esPropietario: boolean, precioNoche:) Tj ET
+BT /F1 9 Tf 1 0 0 1 583.0 313 Tm (    double, precioTotal: double\)) Tj ET
+BT /F1 9 Tf 1 0 0 1 583.0 302 Tm (+ Getters) Tj ET
+BT /F1 9 Tf 1 0 0 1 583.0 291 Tm (+ Setters) Tj ET
+BT /F1 9 Tf 1 0 0 1 583.0 280 Tm (+ toString\(\): String) Tj ET
+BT /F1 9 Tf 1 0 0 1 583.0 269 Tm (+ cancelarReserva\(\): boolean) Tj ET
+576.0 263 360 249 re S
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 1140 540] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000127 00000 n 
+0000000222 00000 n 
+0000000324 00000 n 
+0000005682 00000 n 
+0000005819 00000 n 
+0000008665 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R >>
+startxref
+8802
+%%EOF

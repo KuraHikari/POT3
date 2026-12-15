@@ -13,7 +13,7 @@ java -version
 java -jar dist/POT3.jar
 ```
 
-Java 17 no permite ejecutar este JAR. Si prefieres usar IntelliJ IDEA, abre la carpeta del proyecto, selecciona **JDK 25** como SDK y nivel de lenguaje, y ejecuta `src/Main.java`.
+Si lo abres en IntelliJ IDEA, selecciona **JDK 25** y ejecuta `src/Main.java`.
 
 Para navegar, escribe el número de la opción y pulsa **Intro**. Cuando aparezca «Pulsa para continuar», pulsa **Intro** otra vez sin escribir nada.
 
@@ -95,3 +95,4 @@ Los datos se guardan en memoria y se pierden al cerrar. Esta versión admite dos
 - `src/utils/`: menús y utilidades.
 - `dist/POT3.jar`: ejecutable Java.
 - `docs/capturas/`: capturas de la consola usadas en este manual.
+- [Diagrama UML de clases](docs/UML-POT3.pdf).
