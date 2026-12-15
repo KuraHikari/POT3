@@ -2,34 +2,32 @@
 
 Aplicación de consola de la práctica UD03 de Programación. Permite buscar y reservar alojamientos, gestionar una vivienda y consultar los datos del sistema desde tres perfiles.
 
-## Requisitos
+## Cómo empezar
 
-- **JDK 25**: el programa usa `IO.readln()` e `IO.println()`. Java 17 no sirve para este código.
-- Una terminal con UTF-8. [Descargar Eclipse Temurin 25 para macOS o Windows](https://adoptium.net/es/temurin/releases?version=25).
-- IntelliJ IDEA es opcional. Si lo usas, selecciona **JDK 25** como SDK y nivel de lenguaje del proyecto.
+1. Instala el [JDK 25 de Eclipse Temurin](https://adoptium.net/es/temurin/releases?version=25). En un Mac con chip Apple, elige AArch64; en Windows, elige la versión que corresponda a tu ordenador.
+2. En GitHub, pulsa **Code → Download ZIP** y extrae la carpeta completa.
+3. Abre esa carpeta en Terminal (macOS) o PowerShell (Windows). Comprueba que `java -version` muestra Java 25 y ejecuta el JAR:
 
-## Ejecutar el JAR
-
-Desde la carpeta del proyecto, en Terminal o PowerShell:
-
-```sh
+```text
 java -version
 java -jar dist/POT3.jar
 ```
 
-También puedes abrir `src/Main.java` en IntelliJ IDEA y ejecutar `Main`. Usa los números del menú y pulsa Intro.
+Java 17 no permite ejecutar este JAR. Si prefieres usar IntelliJ IDEA, abre la carpeta del proyecto, selecciona **JDK 25** como SDK y nivel de lenguaje, y ejecuta `src/Main.java`.
 
-## Probar los tres perfiles
+Para navegar, escribe el número de la opción y pulsa **Intro**. Cuando aparezca «Pulsa para continuar», pulsa **Intro** otra vez sin escribir nada.
 
-En el menú principal selecciona **4. Cargar datos de prueba**. Después elige **1. Iniciar sesión** e introduce el correo o nombre de administrador y la clave. El programa reconoce el perfil según esa cuenta. Estas cuentas son solo del ejemplo local:
+## Cuentas de prueba
+
+1. En el menú principal, elige **4. Cargar datos de prueba**.
+2. Pulsa **Intro** para volver al menú y elige **1. Iniciar sesión**.
+3. Introduce uno de estos identificadores y su clave. El programa reconoce el perfil según la cuenta.
 
 | Perfil | Usuario o correo | Clave de prueba |
 | --- | --- | --- |
 | Usuario | `usuario@ejemplo.test` | `prueba` |
 | Propietario | `propietario@ejemplo.test` | `prueba` |
 | Administrador | `admin` | `prueba` |
-
-Para probar una reserva, busca en **Jaén** con un periodo libre y entre 1 y 4 huéspedes. La vivienda de prueba cuesta **60 € por noche**. Introduce las fechas con el formato `dd/MM/yyyy`.
 
 ## Manual de usuario
 
@@ -54,7 +52,12 @@ Para probar una reserva, busca en **Jaén** con un periodo libre y entre 1 y 4 h
 
 ![Menú de usuario](docs/capturas/usuario.png)
 
-**Ejemplo de reserva.** Con los datos de prueba, busca en Jaén, entrada el 10/07/2027, dos noches y dos huéspedes. Elige la vivienda que aparece y entra en **Ver mis reservas**. A 60 € por noche, el total es 120 €.
+**Ejemplo de reserva**
+
+1. Entra con la cuenta de usuario de prueba y selecciona **1. Búsqueda de alojamientos**.
+2. Introduce **Jaén**, fecha de entrada **10/07/2027**, **2** noches y **2** huéspedes.
+3. Introduce el **ID que muestra la consola**. Cuando aparezca «Reserva creada», pulsa Intro.
+4. Abre **2. Ver mis reservas**. Verás el alojamiento, la salida el **12/07/2027** y el total de **120 €** (2 noches × 60 €).
 
 ![Ejemplo de una reserva creada](docs/capturas/reserva.png)
 
@@ -63,7 +66,7 @@ Para probar una reserva, busca en **Jaén** con un periodo libre y entre 1 y 4 h
 1. **Ver mis viviendas en alquiler:** muestra los datos de tu vivienda.
 2. **Editar mis viviendas:** crea tu vivienda si no tienes ninguna, o cambia sus datos.
 3. **Ver las reservas de mis viviendas:** consulta las reservas de huéspedes.
-4. **Establecer un periodo no disponible:** indica las fechas para bloquear la vivienda.
+4. **Establecer un periodo no disponible:** introduce las fechas de inicio y fin en formato `dd/MM/yyyy`. Si el periodo es inválido o coincide con una reserva, el programa no lo bloquea.
 5. **Ver mi perfil:** muestra los datos de tu cuenta.
 6. **Modificar mi perfil:** elige qué dato quieres cambiar.
 7. **Cerrar sesión:** vuelve al menú principal.
@@ -73,7 +76,7 @@ Para probar una reserva, busca en **Jaén** con un periodo libre y entre 1 y 4 h
 ### Menú de administrador
 
 1. **Ver todas las viviendas en alquiler:** lista las viviendas registradas.
-2. **Ver todos los usuarios del sistema:** muestra los usuarios que pueden reservar.
+2. **Ver todos los usuarios del sistema:** muestra las cuentas de huésped registradas.
 3. **Ver todas las reservas de viviendas:** consulta las reservas de las viviendas registradas.
 4. **Ver mi perfil:** muestra los datos de administración.
 5. **Modificar mi perfil:** permite cambiar los datos del perfil.
@@ -83,7 +86,7 @@ Para probar una reserva, busca en **Jaén** con un periodo libre y entre 1 y 4 h
 
 ### Límites
 
-Los datos se guardan en memoria y se pierden al cerrar. Esta versión admite dos usuarios con dos reservas cada uno, dos propietarios con una vivienda cada uno y dos reservas por vivienda.
+Los datos se guardan en memoria y se pierden al cerrar. Esta versión admite dos usuarios con dos reservas cada uno, dos propietarios con una vivienda cada uno y dos reservas por vivienda. La búsqueda solo muestra viviendas que coinciden con la localidad, el número de huéspedes y las fechas disponibles.
 
 ## Archivos
 
