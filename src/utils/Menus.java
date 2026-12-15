@@ -27,7 +27,7 @@ public class Menus {
             ║  1. Entrar como usuario                                      ║
             ║  2. Entrar como propietario                                  ║
             ║  3. Entrar como administrador                                ║
-            ║  0. Volver                                                   ║
+            ║  V. Volver                                                   ║
             ╚══════════════════════════════════════════════════════════════╝
             """;
     }

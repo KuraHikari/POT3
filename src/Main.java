@@ -31,6 +31,7 @@ public class Main {
                 """);
 
         do {
+            boolean volverDesdePrueba = false;
             IO.println(Menus.menuPrincipal());
             String entradaPrincipal = IO.readln("Introduce una opción: ");
             opcionPrincipal = 5;
@@ -43,8 +44,8 @@ public class Main {
             }
             switch (opcionPrincipal) {
                 case 1: // 1. Iniciar sesión
-                case 4: {// 4. Cargar datos de prueba
-                    String identificador = null, clave = null;
+                case 4:// 4. Cargar datos de prueba
+                    String identificador = null, claveAcceso = null;
                     int perfilPrueba = 0;
                     if (opcionPrincipal == 4) {
                         //cargamos los datos de prueba en los huecos libres
@@ -71,7 +72,10 @@ public class Main {
                             if (entradaPrueba != null) {
                                 entradaPrueba = entradaPrueba.trim();
                                 perfilPrueba = -1;
-                                if (entradaPrueba.length() == 1 && entradaPrueba.charAt(0) >= '0'
+                                if ("V".equalsIgnoreCase(entradaPrueba)) {
+                                    volverDesdePrueba = true;
+                                    perfilPrueba = 0;
+                                } else if (entradaPrueba.length() == 1 && entradaPrueba.charAt(0) >= '1'
                                         && entradaPrueba.charAt(0) <= '3') {
                                     perfilPrueba = entradaPrueba.charAt(0) - '0';
                                 }
@@ -82,11 +86,11 @@ public class Main {
                     } else {
                         //pedimos las credenciales
                         identificador = IO.readln("Correo o nombre de administrador: ");
-                        clave = IO.readln("Clave: ");
+                        claveAcceso = IO.readln("Clave: ");
                     }
 
                     if (opcionPrincipal == 1
-                            && (identificador == null || clave == null || identificador.isEmpty() || clave.isEmpty())) {
+                            && (identificador == null || claveAcceso == null || identificador.isEmpty() || claveAcceso.isEmpty())) {
                         IO.println("Credenciales incorrectas.");
                     } else if (opcionPrincipal == 1 || perfilPrueba > 0) {
                         Usuario usuarioActivo = null;
@@ -106,17 +110,17 @@ public class Main {
                                     adminActivo = administrador;
                                     break;
                             }
-                        } else if (usuario1 != null && usuario1.validarCredenciales(identificador, clave)) {
+                        } else if (usuario1 != null && usuario1.validarCredenciales(identificador, claveAcceso)) {
                             usuarioActivo = usuario1;
-                        } else if (usuario2 != null && usuario2.validarCredenciales(identificador, clave)) {
+                        } else if (usuario2 != null && usuario2.validarCredenciales(identificador, claveAcceso)) {
                             usuarioActivo = usuario2;
                         } else if (propietario1 != null && identificador.equals(propietario1.getEmail())
-                                && clave.equals(propietario1.getClave())) {
+                                && claveAcceso.equals(propietario1.getClave())) {
                             propietarioActivo = propietario1;
                         } else if (propietario2 != null && identificador.equals(propietario2.getEmail())
-                                && clave.equals(propietario2.getClave())) {
+                                && claveAcceso.equals(propietario2.getClave())) {
                             propietarioActivo = propietario2;
-                        } else if (administrador != null && administrador.validarCredenciales(identificador, clave)) {
+                        } else if (administrador != null && administrador.validarCredenciales(identificador, claveAcceso)) {
                             adminActivo = administrador;
                         }
 
@@ -138,7 +142,7 @@ public class Main {
                                     }
                                 }
                                 switch (opcionUsuario) {
-                                    case 1: {// 1. Buscar alojamientos
+                                    case 1:// 1. Buscar alojamientos
                                         //pedimos los datos de la estancia
                                         String localidad = IO.readln("Localidad: ");
                                         String fechaEntradaTexto = IO.readln("Fecha de entrada (dd/mm/aaaa): ");
@@ -218,12 +222,10 @@ public class Main {
                                             }
                                         }
                                         break;
-                                    }
-                                    case 2: {// 2. Ver mis reservas
+                                    case 2:// 2. Ver mis reservas
                                         IO.println(usuarioActivo.verReservas());
                                         break;
-                                    }
-                                    case 3: {// 3. Modificar mis reservas
+                                    case 3:// 3. Modificar mis reservas
                                         IO.println(usuarioActivo.verReservas());
                                         //pedimos el ID que quiere cancelar
                                         String idReservaTexto = IO.readln("ID de la reserva que quieres cancelar (0 para volver): ");
@@ -242,12 +244,10 @@ public class Main {
                                             }
                                         }
                                         break;
-                                    }
-                                    case 4: {// 4. Ver mi perfil
+                                    case 4:// 4. Ver mi perfil
                                         IO.println(usuarioActivo);
                                         break;
-                                    }
-                                    case 5: {// 5. Modificar mi perfil
+                                    case 5:// 5. Modificar mi perfil
                                         //elegimos el dato
                                         String dato = IO.readln("1. Nombre | 2. Apellidos | 3. Correo | 4. Clave | 5. Móvil: ");
                                         if (dato == null || dato.length() != 1 || dato.charAt(0) < '1' || dato.charAt(0) > '5') {
@@ -280,22 +280,17 @@ public class Main {
                                             }
                                         }
                                         break;
-                                    }
-                                    case 6: {// 6. Cerrar sesión
+                                    case 6:// 6. Cerrar sesión
                                         if (entrada != null) IO.println("Sesión cerrada.");
                                         break;
-                                    }
                                     default:
                                         IO.println("Opción no válida.");
                                         break;
                                 }
                                 //volvemos al menú
                                 if (opcionUsuario != 6) {
-                                    if (IO.readln("  Pulsa para continuar... ") != null) {
-                                        Utils.limpiaPantalla();
-                                    } else {
-                                        opcionUsuario = 6;
-                                    }
+                                    IO.readln("  Pulsa para continuar... ");
+                                    Utils.limpiaPantalla();
                                 }
                             } while (opcionUsuario != 6);
                         } else if (propietarioActivo != null) {
@@ -315,11 +310,10 @@ public class Main {
                                     }
                                 }
                                 switch (opcionPropietario) {
-                                    case 1: {// 1. Ver mi vivienda
+                                    case 1:// 1. Ver mi vivienda
                                         IO.println(propietarioActivo.verVivienda());
                                         break;
-                                    }
-                                    case 2: {// 2. Editar mi vivienda
+                                    case 2:// 2. Editar mi vivienda
                                         //creamos la vivienda si todavía no existe
                                         if (propietarioActivo.getVivienda() == null) {
                                             String nombre = IO.readln("Nombre de la vivienda: ");
@@ -419,12 +413,10 @@ public class Main {
                                             IO.println(cambiado ? "Vivienda modificada." : "No se pudo modificar la vivienda.");
                                         }
                                         break;
-                                    }
-                                    case 3: {// 3. Ver reservas de mi vivienda
+                                    case 3:// 3. Ver reservas de mi vivienda
                                         IO.println(propietarioActivo.verReservas());
                                         break;
-                                    }
-                                    case 4: {// 4. Bloquear fechas
+                                    case 4:// 4. Bloquear fechas
                                         //pedimos las fechas del bloqueo
                                         String fechaInicioTexto = IO.readln("Fecha de inicio (dd/mm/aaaa): ");
                                         LocalDate fechaInicio = null;
@@ -475,12 +467,10 @@ public class Main {
                                             IO.println(bloqueado ? "Periodo bloqueado." : "No se pudo bloquear ese periodo.");
                                         }
                                         break;
-                                    }
-                                    case 5: {// 5. Ver mi perfil
+                                    case 5:// 5. Ver mi perfil
                                         IO.println(propietarioActivo);
                                         break;
-                                    }
-                                    case 6: {// 6. Modificar mi perfil
+                                    case 6:// 6. Modificar mi perfil
                                         //elegimos el dato
                                         String dato = IO.readln("1. Nombre | 2. Apellidos | 3. Correo | 4. Clave | 5. Móvil: ");
                                         if (dato == null || dato.length() != 1 || dato.charAt(0) < '1' || dato.charAt(0) > '5') {
@@ -513,22 +503,17 @@ public class Main {
                                             }
                                         }
                                         break;
-                                    }
-                                    case 7: {// 7. Cerrar sesión
+                                    case 7:// 7. Cerrar sesión
                                         if (entrada != null) IO.println("Sesión cerrada.");
                                         break;
-                                    }
                                     default:
                                         IO.println("Opción no válida.");
                                         break;
                                 }
                                 //volvemos al menú
                                 if (opcionPropietario != 7) {
-                                    if (IO.readln("  Pulsa para continuar... ") != null) {
-                                        Utils.limpiaPantalla();
-                                    } else {
-                                        opcionPropietario = 7;
-                                    }
+                                    IO.readln("  Pulsa para continuar... ");
+                                    Utils.limpiaPantalla();
                                 }
                             } while (opcionPropietario != 7);
                         } else if (adminActivo != null) {
@@ -550,23 +535,19 @@ public class Main {
                                     }
                                 }
                                 switch (opcionAdmin) {
-                                    case 1: {// 1. Ver todas las viviendas
+                                    case 1:// 1. Ver todas las viviendas
                                         IO.println(adminActivo.verTodasLasViviendas(vivienda1, vivienda2));
                                         break;
-                                    }
-                                    case 2: {// 2. Ver todos los usuarios
+                                    case 2:// 2. Ver todos los usuarios
                                         IO.println(adminActivo.verTodosLosUsuarios(usuario1, usuario2));
                                         break;
-                                    }
-                                    case 3: {// 3. Ver todas las reservas
+                                    case 3:// 3. Ver todas las reservas
                                         IO.println(adminActivo.verTodasLasReservas(vivienda1, vivienda2));
                                         break;
-                                    }
-                                    case 4: {// 4. Ver mi perfil
+                                    case 4:// 4. Ver mi perfil
                                         IO.println(adminActivo);
                                         break;
-                                    }
-                                    case 5: {// 5. Modificar mi perfil
+                                    case 5:// 5. Modificar mi perfil
                                         //elegimos el dato
                                         String dato = IO.readln("1. Nombre | 2. Apellidos | 3. Clave: ");
                                         if (dato == null || dato.length() != 1 || dato.charAt(0) < '1' || dato.charAt(0) > '3') {
@@ -593,22 +574,17 @@ public class Main {
                                             }
                                         }
                                         break;
-                                    }
-                                    case 6: {// 6. Cerrar sesión
+                                    case 6:// 6. Cerrar sesión
                                         if (entrada != null) IO.println("Sesión cerrada.");
                                         break;
-                                    }
                                     default:
                                         IO.println("Opción no válida.");
                                         break;
                                 }
                                 //volvemos al menú
                                 if (opcionAdmin != 6) {
-                                    if (IO.readln("  Pulsa para continuar... ") != null) {
-                                        Utils.limpiaPantalla();
-                                    } else {
-                                        opcionAdmin = 6;
-                                    }
+                                    IO.readln("  Pulsa para continuar... ");
+                                    Utils.limpiaPantalla();
                                 }
                             } while (opcionAdmin != 6);
                         } else if (opcionPrincipal == 4) {
@@ -618,8 +594,7 @@ public class Main {
                         }
                     }
                     break;
-                }
-                case 2: {// 2. Registrar un usuario
+                case 2:// 2. Registrar un usuario
                     //comprobamos si queda hueco
                     if (usuario1 != null && usuario2 != null) {
                         IO.println("Ya hay dos usuarios registrados.");
@@ -645,8 +620,7 @@ public class Main {
                         }
                     }
                     break;
-                }
-                case 3: {// 3. Registrar un propietario
+                case 3:// 3. Registrar un propietario
                     //comprobamos si queda hueco
                     if (propietario1 != null && propietario2 != null) {
                         IO.println("Ya hay dos propietarios registrados.");
@@ -672,22 +646,19 @@ public class Main {
                         }
                     }
                     break;
-                }
-                case 5: {// 5. Salir
+                case 5:// 5. Salir
                     if (entradaPrincipal != null) IO.println("Hasta pronto.");
                     break;
-                }
                 default:
                     IO.println("Opción no válida.");
                     break;
             }
             //volvemos al menú principal
-            if (opcionPrincipal != 5) {
-                if (IO.readln("  Pulsa para continuar... ") != null) {
-                    Utils.limpiaPantalla();
-                } else {
-                    opcionPrincipal = 5;
-                }
+            if (volverDesdePrueba) {
+                Utils.limpiaPantalla();
+            } else if (opcionPrincipal != 5) {
+                IO.readln("  Pulsa para continuar... ");
+                Utils.limpiaPantalla();
             }
         } while (opcionPrincipal != 5);
     }

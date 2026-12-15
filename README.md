@@ -25,7 +25,7 @@ Para navegar, escribe el número de la opción y pulsa **Intro**. Cuando aparezc
 ## Modo de prueba
 
 1. En el menú principal, elige **4. Cargar datos de prueba**.
-2. Elige **1. Usuario**, **2. Propietario** o **3. Administrador**. No hace falta registrarte ni escribir un correo o una clave. Con **0** vuelves al menú principal.
+2. Elige **1. Usuario**, **2. Propietario** o **3. Administrador**. No hace falta registrarte ni escribir un correo o una clave. Con **V** vuelves al menú principal.
 
 ## Manual de usuario
 
